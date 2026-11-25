@@ -1,0 +1,133 @@
+/* pages/messages/messages.wxss */
+.page {
+  padding: var(--gap);
+}
+
+.hd {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  padding: 8rpx 4rpx 18rpx;
+}
+.hd-date {
+  font-size: var(--font-xl);
+  font-weight: 600;
+}
+.hd-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+/* 空态 / 未登录 */
+.empty {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 60rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.empty-icon {
+  font-size: 56rpx;
+}
+.empty-t {
+  font-size: var(--font-base);
+  color: var(--text-2);
+}
+.empty-s {
+  font-size: 22rpx;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.5;
+}
+.btn-primary {
+  margin-top: 16rpx;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--font-base);
+  padding: 18rpx 48rpx;
+  border-radius: 999rpx;
+}
+
+/* 列表项 */
+.item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+.item-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.item-kind {
+  font-size: 20rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 8rpx;
+}
+.kind-fb {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.kind-rp {
+  color: var(--text-2);
+  background: var(--fill);
+}
+.item-time {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+.item-title {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text);
+}
+.item-content {
+  font-size: var(--font-sm);
+  color: var(--text-2);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 官方回复 */
+.reply {
+  margin-top: 8rpx;
+  background: var(--accent-soft);
+  border-left: 4rpx solid var(--accent);
+  border-radius: 8rpx;
+  padding: 16rpx 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.reply-tag {
+  font-size: 20rpx;
+  color: var(--accent);
+  font-weight: 600;
+}
+.reply-txt {
+  font-size: var(--font-sm);
+  color: var(--text);
+  line-height: 1.6;
+  word-break: break-all;
+}
+.reply-time {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+.pending {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.tip {
+  font-size: 20rpx;
+  color: var(--text-3);
+  text-align: center;
+  padding: 20rpx 0 40rpx;
+}

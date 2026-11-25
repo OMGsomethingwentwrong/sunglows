@@ -1,0 +1,152 @@
+/* pages/mine/mine.wxss */
+.page {
+  min-height: 100vh;
+  padding-top: 40rpx;
+  padding-bottom: 160rpx;   /* 自定义 tabBar 不占位 */
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 0 var(--gap) 40rpx;
+}
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 24rpx;
+  background: var(--bg-raise);
+}
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.name {
+  font-size: var(--font-xl);
+  font-weight: 600;
+}
+.sub {
+  font-size: var(--font-sm);
+  color: var(--text-3);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+}
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+.stat-div {
+  width: 1rpx;
+  height: 56rpx;
+  background: var(--line);
+}
+
+.list {
+  padding: 0 var(--gap);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 108rpx;
+  font-size: var(--font-base);
+  color: var(--text);
+  border-bottom: 1rpx solid var(--line);
+}
+.row:last-child {
+  border-bottom: none;
+}
+.arrow {
+  color: var(--text-3);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.foot {
+  text-align: center;
+  padding: 48rpx var(--gap);
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+/* 未读回复红点 */
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.dot {
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: #e4322f;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 0 8rpx;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+.foot-link {
+  font-size: 20rpx;
+  color: var(--text-3);
+  text-decoration: underline;
+}
+
+/* ---------- 头像与昵称 ---------- */
+/* button 默认带边框和灰底，这里全清掉，只当头像的点击容器 */
+.avatar-btn {
+  width: 128rpx;
+  height: 128rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: visible;
+  line-height: 1;
+}
+.avatar-btn::after {
+  border: none;
+}
+.nick-input {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--text);
+  height: 56rpx;
+  line-height: 56rpx;
+  min-width: 320rpx;
+}
+.nick-ph {
+  font-size: var(--font-base);
+  font-weight: 400;
+  color: var(--text-3);
+}
+.row-logout {
+  justify-content: center;
+  color: var(--text-2);
+  border-top: 1rpx solid var(--line);
+}

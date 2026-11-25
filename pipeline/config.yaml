@@ -1,0 +1,122 @@
+# 火烧云地图 M1 数据管线配置
+# 决策文档：docs/SUNGLOWS-实现方案决策文档-v1.md
+
+region:
+  # 中国区域子集（2026-10-18：bottomlat 15→3，覆盖南海诸岛至曾母暗沙 3.397°N）
+  leftlon: 70
+  rightlon: 140
+  toplat: 55
+  bottomlat: 3
+
+paths:
+  raw: data/raw          # GRIB2 原始文件（保留 7 天）
+  extract: data/extract  # 提取后中间产物（NPZ）
+  db: data/index.db      # SQLite 指数库
+  logs: logs
+
+gfs:
+  base_url: "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl"
+  resolution: "0p25"
+  cycles_utc: [0, 6, 12, 18]      # 每日 4 个时次
+  forecast_hours: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120]
+  # 分层云量：LCDC/MCDC/HCDC（低/中/高）+ TCDC（整层总云量）
+  # 实测：TCDC 只在整层有效，分层必须用它仨（2026-09-16 探测确认）
+  # M2-2.5：ICMR（冰混合比）在气压层，作高云厚度代理（薄透光/厚遮天），
+  # 层间无 CLWMR（2026-10-07 探测），NOMADS 按存在组合返回
+  # M2-3（v4 前置）：新增 RH（等压面 300/400/500/700/850 + 2m）与 PWAT（整层可降水量）
+  # 层名坑（2026-10-09 实测）：PWAT 必须用
+  #   entire_atmosphere_(considered_as_a_single_layer)，与 TCDC 用的 entire_atmosphere 不是同一个，
+  #   用错会返回 200 但 0 字节。括号交由 requests 编码为 %28...%29。
+  levels:
+    - "low_cloud_layer"
+    - "middle_cloud_layer"
+    - "high_cloud_layer"
+    - "entire_atmosphere"
+    - "entire_atmosphere_(considered_as_a_single_layer)"
+    - "300_mb"
+    - "400_mb"
+    - "500_mb"
+    - "700_mb"
+    - "850_mb"
+    - "2_m_above_ground"
+  variables:
+    - "LCDC"
+    - "MCDC"
+    - "HCDC"
+    - "TCDC"
+    - "ICMR"
+    - "RH"
+    - "PWAT"
+
+ecmwf:
+  # 主通道=官方站（2026-09-29 实测已有 .index 且支持 Range；无 S3 的 503 限流）
+  # 备用=AWS Open Data 镜像（慢性 503 SlowDown，仅作 fallback）
+  base_url: "https://data.ecmwf.int/forecasts"
+  fallback_url: "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
+  model: "ifs"
+  resolution: "0p25"
+  cycles_utc: [0, 6, 12, 18]      # 00/12=oper 全时效，06/18=scda 短预报
+  steps: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114]
+  # 实测：open data 仅 48 参数，云量只有 tcc（无分层/云底高）；tcwv=整层水汽，可用的加分项
+  params: ["tcc", "tcwv"]
+
+cams:
+  dataset: "cams-global-atmospheric-composition-forecasts"
+  variables:
+    - "total_aerosol_optical_depth_550nm"
+  # token 在 ~/.cdsapirc，不在本文件
+
+retention_days: 7            # raw GRIB 保留天数
+extract_retention_days: 14   # extract NPZ 保留天数（比 raw 久，供短期回查）
+
+# 调度窗口（北京时间）——对齐各源发布延迟：
+#   GFS cycle+3.8h → 00z≈11:45 / 06z≈17:45 / 12z≈23:45 / 18z≈05:45(+1d)
+#   EC  cycle+6.5h → 00z≈14:30 / 12z≈02:30(+1d)
+#   ⚠️ AWS 镜像 06z/18z 只有 enfo 集合预报、无 scda → EC 有效更新 2 次/日（00z/12z）
+#   CAMS 00z ≈ 16:00 当日
+# 取 4 轮：03:00(EC12z+GFS12z) / 09:00(GFS18z) / 15:30(EC00z+GFS00z+CAMS) / 21:00(GFS06z)
+schedule:
+  run_times_bjt: ["03:00", "09:00", "15:30", "21:00"]
+
+# V1.0 城市清单：直辖市 + 省会/首府 + 计划单列市 + 港澳台 + 苏州（40 城）
+cities:
+  - {name: "北京", lat: 39.90, lon: 116.40}
+  - {name: "天津", lat: 39.13, lon: 117.20}
+  - {name: "上海", lat: 31.23, lon: 121.47}
+  - {name: "重庆", lat: 29.56, lon: 106.55}
+  - {name: "石家庄", lat: 38.04, lon: 114.51}
+  - {name: "太原", lat: 37.87, lon: 112.55}
+  - {name: "呼和浩特", lat: 40.84, lon: 111.75}
+  - {name: "沈阳", lat: 41.80, lon: 123.43}
+  - {name: "长春", lat: 43.88, lon: 125.32}
+  - {name: "哈尔滨", lat: 45.80, lon: 126.53}
+  - {name: "南京", lat: 32.06, lon: 118.80}
+  - {name: "杭州", lat: 30.25, lon: 120.17}
+  - {name: "合肥", lat: 31.82, lon: 117.23}
+  - {name: "福州", lat: 26.07, lon: 119.30}
+  - {name: "南昌", lat: 28.68, lon: 115.86}
+  - {name: "济南", lat: 36.65, lon: 117.12}
+  - {name: "郑州", lat: 34.75, lon: 113.63}
+  - {name: "武汉", lat: 30.59, lon: 114.31}
+  - {name: "长沙", lat: 28.23, lon: 112.94}
+  - {name: "广州", lat: 23.13, lon: 113.26}
+  - {name: "南宁", lat: 22.82, lon: 108.37}
+  - {name: "海口", lat: 20.04, lon: 110.20}
+  - {name: "成都", lat: 30.57, lon: 104.07}
+  - {name: "贵阳", lat: 26.65, lon: 106.63}
+  - {name: "昆明", lat: 25.04, lon: 102.71}
+  - {name: "拉萨", lat: 29.65, lon: 91.14}
+  - {name: "西安", lat: 34.34, lon: 108.94}
+  - {name: "兰州", lat: 36.06, lon: 103.83}
+  - {name: "西宁", lat: 36.62, lon: 101.78}
+  - {name: "银川", lat: 38.49, lon: 106.23}
+  - {name: "乌鲁木齐", lat: 43.83, lon: 87.62}
+  - {name: "大连", lat: 38.91, lon: 121.61}
+  - {name: "青岛", lat: 36.07, lon: 120.38}
+  - {name: "宁波", lat: 29.87, lon: 121.55}
+  - {name: "厦门", lat: 24.48, lon: 118.09}
+  - {name: "深圳", lat: 22.54, lon: 114.06}
+  - {name: "苏州", lat: 31.30, lon: 120.62}
+  - {name: "香港", lat: 22.32, lon: 114.17}
+  - {name: "澳门", lat: 22.20, lon: 113.55}
+  - {name: "台北", lat: 25.03, lon: 121.57}

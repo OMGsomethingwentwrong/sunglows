@@ -1,0 +1,109 @@
+# ---- 运行时与缓存 ----
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# ---- 大体积数据（本地与 NAS，一律不入库）----
+# 只保留"不可再生的小资产"：底图、九段线、字体
+data/*
+!data/world.json
+!data/cities_370.json
+!data/china_100000.json
+!data/china_100000_full.json
+!data/nine_dash.geojson
+!data/import/
+data/import/*
+!data/import/china_cities_3level.json
+!data/assets/
+data/assets/*
+!data/assets/fonts/
+data/assets/fonts/*
+!data/assets/fonts/wqy-microhei.ttc
+
+# ---- 日志与产出 ----
+logs/
+outputs/
+*.log
+
+# ---- 数据库与校验物 ----
+*.db
+*.sqlite
+tools/_verify/
+
+# ---- 气象原始数据 ----
+*.grib
+*.grib2
+*.npz
+*.nc
+
+# ---- 凭据（永不入库）----
+secrets/
+*.env
+.env*
+
+# ---- 安全策略拦截、本机不可读的文件（不入库，避免 git 索引失败）----
+docs/M2-1-偏差报告-20260929.md
+docs/M2-1-偏差报告-20261007.md
+
+# ---- 系统 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+tmp/
+
+# ---- Skyglow 运行产物（缓存/预测结果，可重新下载，不入库）----
+vendor/Skyglow/data/cache/
+vendor/Skyglow/data/predict/
+vendor/Skyglow/data/direct/
+vendor/Skyglow/data/era5/
+vendor/Skyglow/__pycache__/
+vendor/Skyglow/core/__pycache__/
+
+# ---- 点位清单与点位图（配置性质，不是数据产物，必须入库）----
+vendor/MediaCrawler/
+zhuixia/project.private.config.json
+tmp/cloud_stage/
+
+# ---- 2026-11-18 推远程前补：内部信息与调试残留 ----
+# .workbuddy/ 是 AI 记忆（NAS 架构、运维细节、决策记录），给协作者看不合适
+.workbuddy/
+# tools/_*.txt 是历次调试的输出残留（244 个），其中 21 个含 NAS 明文密码
+tools/_*.txt
+
+# ---- 根目录调试残留（2026-11-18）----
+/tmp_wb.json
+/tmp_wb2.json
+/tmp_probe.py
+/_push_dry.txt
+
+# ===== 2026-11-25 开源公开：以下内容一律不纳入公开仓库 =====
+# 内部项目档案：含 NAS 架构、运维细节、提审记录、模型评估与商业判断
+/小程序项目档案.md
+# 内部技术/商业文档。公开版的技术说明由 docs/ARCHITECTURE.md 另行维护
+docs/*
+!docs/ARCHITECTURE.md
+!docs/DEPLOYMENT.md
+# 内部运维与诊断脚本：含内网地址、NAS 部署逻辑、一次性调试代码
+tools/
+# 第三方代码不作为本仓库的一部分分发（各自许可证不允许或未授权）：
+#   vendor/MediaCrawler  NON-COMMERCIAL LEARNING LICENSE 1.1 —— 禁止商用，不可随本仓库再分发
+#   vendor/Skyglow       未声明任何许可证 —— 保留所有权利，不可再分发
+vendor/
+# 本地参数配置（可能含本机路径），只提交 config.example.json
+config/config.json
+# 开源前生成的审查记录
+/open_source_check.md
+
+# 算法历史版本备份（.preV4 / .v41- / .bak-）——开源版只留当前实现
+pipeline/*.preV4*
+pipeline/*.v4*
+pipeline/*.bak-*
+pipeline/merge_maps.py
+# 一次性运维脚本：只保留 4 个核心脚本（白名单）
+scripts/*
+!scripts/run_pipeline.sh
+!scripts/run_render.sh
+!scripts/run_maps.sh
+!scripts/perf_sample.sh

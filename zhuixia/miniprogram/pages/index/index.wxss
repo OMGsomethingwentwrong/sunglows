@@ -1,0 +1,641 @@
+/* pages/index/index.wxss */
+.page {
+  min-height: 100vh;
+  padding-top: 16rpx;
+}
+
+/* ---------- 顶部 ---------- */
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 8rpx var(--gap) 20rpx;
+}
+.hd-date {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.hd-tag {
+  margin-left: auto;   /* 城市名删掉后，靠右的职责交给它 */
+  font-size: 20rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}
+
+/* ---------- 时间轴 ---------- */
+.picker {
+  white-space: nowrap;
+  padding: 0 var(--gap) 20rpx;
+}
+.picker::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 168rpx;
+  height: 124rpx;
+  margin-right: 16rpx;
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+  border: 1rpx solid var(--line);
+  transition: all 0.18s ease;
+}
+.chip-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.chip-label {
+  font-size: var(--font-lg);
+  color: var(--text-2);
+  line-height: 1.25;
+}
+.chip-on .chip-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+.chip-date {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+  letter-spacing: 0.5rpx;
+}
+.chip-on .chip-date {
+  color: var(--accent);
+  opacity: 0.85;
+}
+.chip-lock {
+  position: absolute;
+  top: -1rpx;
+  right: -1rpx;
+  font-size: 18rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom-left-radius: 10rpx;
+  border-top-right-radius: 16rpx;
+  padding: 2rpx 8rpx;
+}
+
+/* ---------- 大图 ---------- */
+.stage {
+  position: relative;
+  margin: 0 var(--gap) 16rpx;
+  border-radius: var(--radius);
+  border: 1rpx solid var(--line);
+  overflow: hidden;
+  background: var(--bg-raise);
+}
+.map {
+  width: 100%;
+  display: block;
+}
+.map-blur {
+  filter: blur(10rpx);
+  transform: scale(1.02);
+}
+.lock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  background: rgba(255, 255, 255, 0.82);
+}
+.lock-icon {
+  font-size: 52rpx;
+}
+.lock-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+.lock-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+.skeleton {
+  height: 560rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  font-size: var(--font-sm);
+}
+
+/* ---------- 数据时间 ---------- */
+.meta {
+  padding: 0 var(--gap) 16rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ---------- 保存高清 ---------- */
+.actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 var(--gap) 24rpx;
+}
+.btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  border: 1rpx solid var(--accent);
+  color: var(--accent);
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+.btn-busy {
+  opacity: 0.6;
+}
+/* button 重置：去掉默认边框与背景，和普通 view 一致 */
+.btn-ghost {
+  background: transparent;
+  border: 1rpx solid var(--line);
+  color: var(--text-2);
+  font-weight: 400;
+}
+.btn-ghost::after {
+  border: none;
+}
+
+/* ---------- 打卡 ---------- */
+.card-hd {
+  display: flex;
+  flex-direction: column;   /* 主标题/副标题两行，不再横排 */
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+.card-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  line-height: 1.35;
+}
+.card-title-row {
+  display: flex;
+  align-items: center;
+}
+/* 定位按钮：跟主标题同一行，圆形淡底，点击区 44rpx 略大于视觉尺寸 */
+.loc-btn {
+  margin-left: 14rpx;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.loc-btn-on {
+  opacity: 0.55;
+}
+.loc-ico {
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+/* 标题里的强调片段：城市名、朝霞/晚霞 */
+.hl {
+  color: var(--accent);
+}
+
+/* 引导语第二行：把「为什么值得回这一下」说清，字号降一档不抢主标题 */
+.card-tip {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+  letter-spacing: 0.5rpx;
+}
+.card-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+.levels {
+  display: flex;
+  gap: 12rpx;
+}
+.lv {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22rpx 0;
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1rpx solid var(--line);
+  transition: all 0.18s ease;
+  position: relative;   /* 「已报」角标的定位基准 */
+  box-sizing: border-box;   /* 选中时边框 1rpx→2rpx，不加这句卡片会矮/高一截 */
+}
+
+/* 已报角标：朱砂底白字，不论选的是哪一档都醒目 */
+.lv-flag {
+  position: absolute;
+  top: -1rpx;
+  right: -1rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 0 var(--radius) 0 8rpx;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 1.7;
+  letter-spacing: 1rpx;
+}
+.lv-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-width: 2rpx;   /* 选中加粗，配底色一起强调 */
+}
+.lv-label {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5rpx;
+}
+.lv-on .lv-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lv-desc {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 6rpx;
+}
+
+/* ---------- 反馈 ---------- */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-base);
+  color: var(--text-2);
+}
+.link-arrow {
+  color: var(--text-3);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+/* ---------- 广告 ---------- */
+.ad {
+  margin: 0 var(--gap) 24rpx;
+}
+
+/* ---------- 图片上的提示 ---------- */
+.zoom-tip {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  font-size: 20rpx;
+  color: #3c4452;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1rpx solid var(--line);
+  background: rgba(0, 0, 0, 0.38);
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+  pointer-events: none;
+}
+
+/* ---------- 全屏查看层 ---------- */
+/* ---------- 全屏看图 ---------- */
+.pv {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.pv-area {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.pv-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 底栏是唯一的退出口（整层 tap 已去掉，会和双指缩放抢手势），
+   所以按钮必须够大够显眼：高度 88rpx ≈ 44px，达到可点标准。 */
+.pv-bar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  padding: 22rpx 28rpx;
+  padding-bottom: calc(22rpx + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.9);
+}
+.pv-info {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.62);
+  text-align: center;
+}
+.pv-btns {
+  display: flex;
+  gap: 16rpx;
+}
+.pv-btn {
+  flex: 1;
+  height: 88rpx;          /* 原 48rpx 偏小；只放大尺寸，配色一律不动 */
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+  background: var(--accent);
+  color: #fff;
+}
+.pv-btn-close {
+  background: rgba(255, 255, 255, 0.16);
+}
+.pv-btn-login {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- 11-16 新增：天标签 / 打卡门禁 / 全屏登录按钮 ---------- */
+
+/* 卡片加宽：label 里现在带日期（如「日出 11-17」） */
+.chip {
+  width: 200rpx;
+}
+.chip-day {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-bottom: 4rpx;
+}
+.chip-on .chip-day {
+  color: var(--accent);
+  opacity: 0.9;
+}
+.chip-label {
+  font-size: 26rpx;
+}
+
+/* 顶部日期右侧的「今天 / 明天 / 后天」 */
+.hd-day {
+  font-size: 22rpx;
+  color: var(--accent);
+  border: 1rpx solid var(--accent);
+  border-radius: 8rpx;
+  padding: 2rpx 12rpx;
+  margin-left: 12rpx;
+}
+
+/* 打卡门禁提示 */
+.gate {
+  background: var(--fill);
+  border-radius: var(--radius);
+  padding: 14rpx 18rpx;
+  margin-bottom: 14rpx;
+}
+.gate-txt {
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.55;
+}
+/* 禁用态：不整体透明（会看不清），只压底色与字色 */
+.levels-off .lv {
+  background: #f2f4f6;
+  border-color: #e4e7eb;
+}
+.levels-off .lv-label {
+  color: var(--text-2);
+}
+.levels-off .lv-desc {
+  color: var(--text-3);
+}
+
+/* 打卡卡片：极浅暖底，把这块从白卡里提出来当重点 */
+.card-report {
+  background: #fcf8f7;
+  border-color: #f0dcd8;
+}
+
+/* 自定义 tabBar 不占位，页脚补一段留白 */
+.page {
+  padding-bottom: 160rpx;
+}
+
+/* 顶部定位城市：跟在日期右边、靠右对齐 */
+/* 档位顶部色条：颜色取地图色阶，看图与打卡用同一套色 */
+.lv-bar {
+  width: 56rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  margin-bottom: 10rpx;
+}
+.levels-off .lv-bar {
+  opacity: 0.45;
+}
+
+/* 新回复提示条 —— 背景极浅朱砂 + 左侧粗条，和打卡卡片同一套语言。
+   只在有未读时出现，一行高度，不跟大图抢视觉。 */
+.msgbar {
+  display: flex;
+  align-items: center;
+  margin: 0 4rpx 20rpx;
+  padding: 18rpx 22rpx;
+  background: var(--accent-soft);
+  border: 1rpx solid #f0dcd8;
+  border-left: 6rpx solid var(--accent);
+  border-radius: var(--radius);
+}
+.msgbar-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #e4322f;
+  margin-right: 12rpx;
+}
+.msgbar-t {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+.msgbar-a {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+
+/* ---------- 城市查询 ---------- */
+.card-city {
+  padding: 0;
+  overflow: hidden;
+}
+.city-bar {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+}
+.city-icon {
+  font-size: 26rpx;
+  color: var(--accent);
+  margin-right: 14rpx;
+}
+.city-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--text);
+  height: 44rpx;
+  line-height: 44rpx;
+}
+.city-ph {
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+.city-clear {
+  font-size: 26rpx;
+  color: var(--text-3);
+  padding: 4rpx 8rpx;
+}
+
+/* 候选列表：最多 8 条，一行一个，纵向排列比横向标签更好点 */
+.city-hits {
+  border-top: 1rpx solid var(--line);
+  padding: 6rpx 0;
+}
+.city-hit {
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: var(--text);
+  border-bottom: 1rpx solid var(--fill);
+}
+.city-hit:last-child {
+  border-bottom: none;
+}
+
+/* 结果 */
+.city-res-hd {
+  display: flex;
+  align-items: baseline;
+  border-top: 1rpx solid var(--line);
+  padding: 22rpx 24rpx 10rpx;
+}
+.city-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+.city-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 24rpx;
+}
+.city-row:last-child {
+  padding-bottom: 24rpx;
+}
+.city-row-l {
+  width: 170rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.city-row-v {
+  width: 130rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: Menlo, Consolas, monospace;
+  color: var(--text-2);
+  letter-spacing: 0.5rpx;
+}
+.city-row-v.city-hot {
+  color: var(--accent);
+}
+.city-row-g {
+  flex: 1;
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+.city-wait {
+  border-top: 1rpx solid var(--line);
+  padding: 24rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+/* ---------- 打卡成功浮层 ---------- */
+.done-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 24, 29, 0.32);
+  z-index: 900;
+}
+.done-card {
+  width: 560rpx;
+  padding: 44rpx 40rpx 34rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.done-t1 {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2rpx;
+}
+.done-t2 {
+  margin-top: 22rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.6;
+}
+.done-t3 {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  width: 100%;
+  border-top: 1rpx solid var(--line);
+  font-size: 22rpx;
+  color: var(--text-3);
+  text-align: center;
+}
+.done-t4 {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+  text-align: center;
+}

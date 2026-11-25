@@ -1,0 +1,9 @@
+{
+  "name": "saveProfile",
+  "version": "1.0.0",
+  "description": "保存用户头像与昵称（users 集合对前端只读，写操作走这里）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

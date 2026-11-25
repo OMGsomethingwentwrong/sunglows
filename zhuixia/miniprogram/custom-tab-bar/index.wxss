@@ -1,0 +1,59 @@
+/* custom-tab-bar/index.wxss — 白底细线，文字与页面标题同级 */
+.tb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  display: flex;
+  background: #ffffff;
+  border-top: 1rpx solid #e4e7eb;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tb-item {
+  flex: 1;
+  height: 108rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 文字 + 角标的定位容器（角标要贴文字右上，不能贴整个 1/2 宽度） */
+.tb-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  color: #8a93a2;
+}
+.tb-item.on .tb-text {
+  color: #b3372c;
+}
+
+/* 未读角标：自定义 tabBar 里唯一能做角标的办法，原生 API 在这里不生效 */
+.tb-badge {
+  position: absolute;
+  top: -16rpx;
+  left: 100%;
+  margin-left: 2rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  padding: 0 6rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  background: #e4322f;
+  border: 2rpx solid #ffffff;
+  color: #ffffff;
+  font-size: 18rpx;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}

@@ -1,0 +1,148 @@
+/* pages/feedback/feedback.wxss */
+.page {
+  min-height: 100vh;
+  padding-top: 32rpx;
+}
+
+/* ---------- 未登录门槛 ---------- */
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 140rpx var(--gap) 0;
+}
+.gate-icon {
+  font-size: 72rpx;
+  line-height: 1;
+}
+.gate-title {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  margin-top: 32rpx;
+}
+.gate-sub {
+  font-size: var(--font-sm);
+  color: var(--text-3);
+  line-height: 1.7;
+  text-align: center;
+  margin-top: 16rpx;
+  padding: 0 24rpx;
+}
+.gate-btn {
+  margin-top: 56rpx;
+  width: 440rpx;
+}
+
+/* ---------- 表单 ---------- */
+.tip {
+  padding: 0 var(--gap) 20rpx;
+  font-size: var(--font-sm);
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.box {
+  margin: 0 var(--gap) var(--gap);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  border: 1rpx solid var(--line);
+}
+.box-contact {
+  padding: 20rpx var(--gap);
+}
+.label {
+  font-size: var(--font-sm);
+  color: var(--text-2);
+  margin-bottom: 12rpx;
+}
+.opt {
+  color: var(--text-3);
+  font-size: 22rpx;
+}
+
+.ta {
+  width: 100%;
+  min-height: 240rpx;
+  font-size: var(--font-base);
+  color: var(--text);
+  line-height: 1.6;
+}
+.ipt {
+  width: 100%;
+  height: 64rpx;
+  font-size: var(--font-base);
+  color: var(--text);
+}
+.ph {
+  color: var(--text-3);
+}
+.hint {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 10rpx;
+  line-height: 1.5;
+}
+.count {
+  text-align: right;
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 12rpx;
+}
+
+.actions {
+  padding: 8rpx var(--gap) 0;
+}
+.btn {
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+.btn-busy {
+  opacity: 0.65;
+}
+
+.note {
+  padding: 24rpx var(--gap);
+  font-size: 20rpx;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* ---------- 成功态 ---------- */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx var(--gap) 0;
+}
+.done-icon {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  border-radius: 60rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 56rpx;
+}
+.done-title {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  margin-top: 24rpx;
+}
+.done-sub {
+  font-size: var(--font-sm);
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+.done-btn {
+  margin-top: 56rpx;
+  width: 360rpx;
+}

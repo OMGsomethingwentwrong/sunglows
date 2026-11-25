@@ -1,0 +1,192 @@
+<!-- pages/index/index.wxml -->
+<view class="page safe-bottom">
+
+  <!-- 顶部：当前帧的日期 + 今天/明天/后天 -->
+  <view class="hd">
+    <text class="hd-date">{{cur.dateFull || manifest.date}}</text>
+    <text wx:if="{{cur.dayTag}}" class="hd-day">{{cur.dayTag}}</text>
+    <text wx:if="{{manifest._mock}}" class="hd-tag">演示数据</text>
+  </view>
+
+  <!-- 有新回复：打开小程序即可见（tabBar 角标之外的第二重提示），点了直达消息页 -->
+  <view wx:if="{{msgUnread > 0}}" class="msgbar" bindtap="onGoMessages">
+    <text class="msgbar-dot"></text>
+    <text class="msgbar-t">有 {{msgUnread}} 条新回复</text>
+    <text class="msgbar-a">查看 ›</text>
+  </view>
+
+  <!-- 时间轴：今天 / 明天 / 后天 × 日出日落 -->
+  <scroll-view class="picker" scroll-x>
+    <view
+      wx:for="{{frames}}"
+      wx:key="key"
+      class="chip {{index === activeIndex ? 'chip-on' : ''}}"
+      data-i="{{index}}"
+      bindtap="onPick"
+    >
+      <text class="chip-day">{{item.dayTag}}</text>
+      <text class="chip-label">{{item.label}} {{item.dateText}}</text>
+      <!-- free 是云端清单里的静态字段，登录后不会变；必须同时看 logged，
+           否则图已解锁、标签还挂着「需登录」（2026-11-18 修） -->
+      <text wx:if="{{!item.free && !logged}}" class="chip-lock">需登录</text>
+    </view>
+  </scroll-view>
+
+  <!-- 大图 -->
+  <view class="stage">
+    <block wx:if="{{cur}}">
+      <image
+        class="map {{locked ? 'map-blur' : ''}}"
+        src="{{cur.viewUrl}}"
+        mode="widthFix"
+        bindtap="onPreview"
+        show-menu-by-longpress="{{!locked}}"
+        lazy-load
+      />
+      <view wx:if="{{!locked}}" class="zoom-tip">点击看全屏 · 可双指缩放</view>
+      <!-- 未登录遮罩 -->
+      <view wx:if="{{locked}}" class="lock" bindtap="onUnlock">
+        <text class="lock-icon">🔒</text>
+        <text class="lock-title">登录后查看第三天</text>
+        <text class="lock-sub">内容全部免费 · 登录只用于解锁</text>
+      </view>
+    </block>
+    <view wx:elif="{{loading}}" class="skeleton">正在取图…</view>
+    <view wx:else class="skeleton">{{err || '暂无数据'}}</view>
+  </view>
+
+  <!-- 数据时间 -->
+  <view wx:if="{{!loading && !err && cur}}" class="meta">
+    <text>数据 {{manifest.cycle}} 轮 · 生成 {{manifest.updated}}</text>
+  </view>
+
+  <!-- 保存高清 / 分享 -->
+  <view class="actions">
+    <button class="btn btn-ghost" open-type="share">分享给朋友</button>
+    <view class="btn {{saving ? 'btn-busy' : ''}}" bindtap="onSaveHD">
+      <text>{{logged ? '保存高清图' : '登录后保存高清图'}}</text>
+    </view>
+  </view>
+
+  <!-- 城市查询：输入城市名，看该城的精细数值（0.001 精度）-->
+  <view class="card card-city">
+    <view class="city-bar">
+      <text class="city-icon">◍</text>
+      <input
+        class="city-input"
+        placeholder="查城市 · 输入城市名看精细数值"
+        placeholder-class="city-ph"
+        value="{{cityQuery}}"
+        bindinput="onCityInput"
+        confirm-type="search"
+      />
+      <text wx:if="{{cityQuery}}" class="city-clear" catchtap="onCityClear">✕</text>
+    </view>
+
+    <view wx:if="{{cityHits.length}}" class="city-hits">
+      <view
+        wx:for="{{cityHits}}"
+        wx:key="*this"
+        class="city-hit"
+        data-name="{{item}}"
+        bindtap="onCityPick"
+      >{{item}}</view>
+    </view>
+
+    <block wx:if="{{cityRows.length}}">
+      <view class="city-res-hd">
+        <text class="city-name">{{cityPick}}</text>
+      </view>
+      <view wx:for="{{cityRows}}" wx:key="key" class="city-row">
+        <text class="city-row-l">{{item.label}}</text>
+        <text class="city-row-v {{item.hot ? 'city-hot' : ''}}">{{item.txt}}</text>
+        <text class="city-row-g">{{item.grade}}</text>
+      </view>
+    </block>
+
+    <view wx:elif="{{!cityReady && cityQuery === ''}}" class="city-wait">城市数值加载中…</view>
+  </view>
+
+  <!-- 打卡：只有「今天 + 对应霞光时段」才可提交 -->
+  <view class="card card-report">
+    <view class="card-hd">
+      <view class="card-title-row">
+        <!-- 城市名与朝霞/晚霞单独着色（朱砂），其余用正文色 -->
+        <text wx:if="{{reportCity}}" class="card-title"><text class="hl">{{reportCity}}</text>今天<text class="hl">{{reportKind}}</text>烧了么？</text>
+        <text wx:else class="card-title">{{reportTitle}}</text>
+        <!-- 手动定位入口：首次会弹授权；已授权则静默返回并更新城市 -->
+        <view class="loc-btn" bindtap="onLocate" hover-class="loc-btn-on">
+          <text class="loc-ico">◎</text>
+        </view>
+      </view>
+      <text wx:if="{{reportSub}}" class="card-tip">{{reportSub}}</text>
+    </view>
+
+    <view wx:if="{{!canReport}}" class="gate">
+      <text class="gate-txt">{{reportHint}}</text>
+    </view>
+
+    <view class="levels {{canReport ? '' : 'levels-off'}}">
+      <view
+        wx:for="{{levels}}"
+        wx:key="value"
+        class="lv {{picked === item.value ? 'lv-on' : ''}}"
+        style="{{picked === item.value ? 'border-color:' + item.color + ';background:' + item.soft : ''}}"
+        data-v="{{item.value}}"
+        bindtap="onLevel"
+      >
+        <view class="lv-bar" style="background: {{item.color}}"></view>
+        <!-- 已报过这一帧：角标比"选中边框"更直白，用户一眼知道不用再报 -->
+        <view wx:if="{{picked === item.value}}" class="lv-flag">已报</view>
+        <text class="lv-label">{{item.label}}</text>
+        <text class="lv-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈 -->
+  <view class="card link" bindtap="onFeedback">
+    <text>意见反馈</text>
+    <text class="link-arrow">›</text>
+  </view>
+
+  <!-- 全屏查看层：替代 wx.previewImage（原生查看器不支持 WebP） -->
+  <!-- 只由右下角「关闭」退出：整层绑 tap 会和 movable-view 的双指缩放抢手势，
+       缩放结束抬指时常被判定成一次 tap，于是刚放大就退出（2026-11-19 修）。 -->
+  <view wx:if="{{pv && cur}}" class="pv">
+    <movable-area class="pv-area">
+      <movable-view
+        class="pv-box"
+        direction="all"
+        scale
+        scale-min="1"
+        scale-max="4"
+        out-of-bounds="{{false}}"
+      >
+        <image class="pv-img" src="{{cur.pvUrl || cur.viewUrl}}" mode="aspectFit" />
+      </movable-view>
+    </movable-area>
+    <view class="pv-bar">
+      <text class="pv-info">{{cur.label}} {{cur.dateFull}} · 双指放大 · 点关闭退出</text>
+      <view class="pv-btns">
+        <view class="pv-btn" catchtap="onSaveFromPv">保存</view>
+        <view class="pv-btn pv-btn-close" catchtap="closePv">关闭</view>
+        <view wx:if="{{!logged}}" class="pv-btn pv-btn-login" catchtap="onLoginFromPv">登录看高清</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- banner 广告（未配置单元 ID 时不渲染） -->
+  <ad wx:if="{{adUnitId}}" class="ad" unit-id="{{adUnitId}}" ad-type="banner"></ad>
+
+  <!-- 打卡成功浮层：三行（已记录 / 日期·城市·时段·档位 / 致谢），2.6 秒自动消失 -->
+  <view wx:if="{{done}}" class="done-mask" catchtap="onDoneClose">
+    <view class="done-card" catchtap="noop">
+      <text class="done-t1">{{done.head}}</text>
+      <text class="done-t2">{{done.detail}}</text>
+      <text class="done-t3">{{done.thanks}}</text>
+      <text class="done-t4">{{done.tip}}</text>
+    </view>
+  </view>
+
+</view>

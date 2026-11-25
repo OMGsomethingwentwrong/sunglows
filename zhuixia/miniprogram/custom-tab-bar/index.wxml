@@ -1,0 +1,15 @@
+<!-- custom-tab-bar/index.wxml -->
+<view class="tb" wx:if="{{!hidden}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="path"
+    class="tb-item {{selected === index ? 'on' : ''}}"
+    data-i="{{index}}"
+    bindtap="onTap"
+  >
+    <view class="tb-wrap">
+      <text class="tb-text">{{item.text}}</text>
+      <text wx:if="{{index === 1 && badge > 0}}" class="tb-badge">{{badge > 99 ? '99+' : badge}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<!-- pages/feedback/feedback.wxml -->
+<view class="page safe-bottom">
+
+  <!-- 成功态 -->
+  <view wx:if="{{done}}" class="done">
+    <text class="done-icon">✓</text>
+    <text class="done-title">收到了，谢谢</text>
+    <text class="done-sub">你的反馈会影响下一版怎么改</text>
+    <view class="btn done-btn" bindtap="onBack">返回</view>
+  </view>
+
+  <!-- 未登录：强制登录，不给输入框 -->
+  <view wx:elif="{{!logged}}" class="gate">
+    <text class="gate-icon">🔒</text>
+    <text class="gate-title">登录后才能提交反馈</text>
+    <text class="gate-sub">登录只用于把反馈和你对应起来，不会获取你的手机号、头像或昵称。</text>
+    <view class="btn gate-btn {{logging ? 'btn-busy' : ''}}" bindtap="onLogin">
+      <text>{{logging ? '登录中…' : '微信一键登录'}}</text>
+    </view>
+  </view>
+
+  <!-- 已登录：表单 -->
+  <block wx:else>
+    <view class="tip">用着哪里不顺手、图哪里看不懂，都可以说。</view>
+
+    <view class="box">
+      <textarea
+        class="ta"
+        value="{{content}}"
+        placeholder="说点什么…"
+        placeholder-class="ph"
+        maxlength="{{maxLen}}"
+        bindinput="onInput"
+        show-confirm-bar="{{false}}"
+        auto-height
+      />
+      <view class="count">{{len}} / {{maxLen}}</view>
+    </view>
+
+    <view class="box box-contact">
+      <view class="label">联系方式<text class="opt">（选填，但填了我们才能回复你）</text></view>
+      <input
+        class="ipt"
+        value="{{contact}}"
+        placeholder="微信号，也可以留邮箱"
+        placeholder-class="ph"
+        maxlength="{{contactMax}}"
+        bindinput="onContactInput"
+      />
+      <view class="hint">只在需要进一步了解你的反馈时联系你，不会用于其他用途。</view>
+    </view>
+
+    <view class="actions">
+      <view class="btn {{submitting ? 'btn-busy' : ''}}" bindtap="onSubmit">
+        <text>{{submitting ? '提交中…' : '提交'}}</text>
+      </view>
+    </view>
+
+    <view class="note">提交时会记录你当时看的是哪一帧，方便定位问题。</view>
+  </block>
+
+</view>

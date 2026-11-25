@@ -1,0 +1,76 @@
+<!-- pages/mine/mine.wxml -->
+<view class="page safe-bottom">
+
+  <!-- 头像昵称：微信不允许静默获取，必须用户主动选（chooseAvatar + input type=nickname） -->
+  <view class="profile">
+    <block wx:if="{{logged}}">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      </button>
+      <view class="profile-info">
+        <input
+          class="nick-input"
+          type="nickname"
+          value="{{nickName}}"
+          placeholder="填昵称（可一键用微信昵称）"
+          placeholder-class="nick-ph"
+          bindblur="onNickSave"
+          bindconfirm="onNickSave"
+        />
+        <text class="sub">{{envText}}</text>
+      </view>
+    </block>
+    <block wx:else>
+      <!-- 未登录时头像也要能点：只给下面那行文字绑 tap，用户点头像会毫无反应 -->
+      <image
+        class="avatar"
+        src="/assets/brand/avatar_144.png"
+        mode="aspectFill"
+        bindtap="doLogin"
+      />
+      <view class="profile-info">
+        <text class="name" bindtap="doLogin">未登录</text>
+        <text class="sub" bindtap="doLogin">点击登录，可打卡与查看消息</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card stat">
+    <view class="stat-item">
+      <text class="stat-num">{{reportCount}}</text>
+      <text class="stat-label">我的打卡</text>
+    </view>
+    <view class="stat-div"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{version}}</text>
+      <text class="stat-label">版本</text>
+    </view>
+  </view>
+
+  <view class="card list">
+    <view class="row" bindtap="onMessages">
+      <text>我的打卡与消息</text>
+      <view class="row-right">
+        <text wx:if="{{unread > 0}}" class="dot">{{unread}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="row" bindtap="onFeedback">
+      <text>意见反馈</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="row" bindtap="onPrivacy">
+      <text>隐私保护指引</text>
+      <text class="arrow">›</text>
+    </view>
+    <view wx:if="{{logged}}" class="row row-logout" bindtap="onLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text>图含审图号 GS(2024)0650</text>
+    <text class="foot-link" bindtap="onAbout">关于与免责说明</text>
+  </view>
+
+</view>

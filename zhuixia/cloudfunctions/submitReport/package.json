@@ -1,0 +1,9 @@
+{
+  "name": "submitReport",
+  "version": "1.0.0",
+  "description": "提交观霞打卡（服务端校验 level/city，前端伪造不了）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

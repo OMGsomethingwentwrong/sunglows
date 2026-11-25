@@ -1,0 +1,11 @@
+requests
+numpy
+xarray
+cfgrib
+eccodes
+pyyaml
+cdsapi
+pillow
+pandas
+curl_cffi
+openpyxl

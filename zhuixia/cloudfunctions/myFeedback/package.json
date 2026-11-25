@@ -1,0 +1,9 @@
+{
+  "name": "myFeedback",
+  "version": "1.0.0",
+  "description": "返回当前用户的反馈与打卡记录（含官方回复）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

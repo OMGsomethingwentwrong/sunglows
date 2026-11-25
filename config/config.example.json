@@ -1,0 +1,45 @@
+{
+  "_comment": "复制为 config/config.json 后按需修改。config.json 已被 .gitignore 排除。本文件仅描述可调参数，不做密钥存放（密钥见 secrets.example/）。",
+
+  "render": {
+    "_comment": "对应 pipeline/render_map.py 顶部常量与命令行参数",
+    "grid": {
+      "lon_min": 70.0,
+      "lon_max": 140.0,
+      "lat_min": 3.0,
+      "lat_max": 56.0,
+      "resolution_deg": 0.25
+    },
+    "widths": [1080, 4000],
+    "sources": ["gfs", "ecmwf"],
+    "frames": ["t_dawn", "t_dusk", "m_dawn", "m_dusk", "d2_dawn", "d2_dusk"]
+  },
+
+  "grades": {
+    "_comment": "鲜艳度分级阈值，与 pipeline/calc_index.py 的 GRADES 必须一致，否则图上颜色与文字会对不上",
+    "0.05": "小烧",
+    "0.2": "中小烧",
+    "0.4": "中等烧",
+    "0.6": "中到大烧",
+    "1.0": "典型大烧",
+    "1.5": "大烧",
+    "2.0": "世纪大烧"
+  },
+
+  "paths": {
+    "_comment": "相对项目根目录；如需改到其他磁盘，用环境变量 SUNGLOWS_ROOT 覆盖更省事",
+    "data": "data",
+    "raw": "data/raw",
+    "extract": "data/extract",
+    "grid_index": "data/grid_index",
+    "maps": "data/maps",
+    "logs": "logs"
+  },
+
+  "cloud_sync": {
+    "_comment": "上传到微信云开发，供小程序读取。不需要云端功能时整段留空即可",
+    "enabled": false,
+    "collection": "meta",
+    "doc": "latest"
+  }
+}

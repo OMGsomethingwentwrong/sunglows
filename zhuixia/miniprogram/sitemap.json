@@ -1,0 +1,13 @@
+{
+  "desc": "追霞 GOGLOW 站点地图",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index"
+    },
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}
