@@ -41,6 +41,15 @@ exports.main = async (event) => {
     return bad('bad_date');
   }
 
+  // ★ 必须有可归属的城市（2026-12-06 收紧）。
+  // 触发原因：12-05 一位新用户拒绝定位授权，打卡记录 city 与 lng 全空——
+  // 这类数据无法归属到任何地点，对校准参考图零价值。
+  // 手动搜索城市不需要任何授权，门槛很低，所以直接拒收；
+  // 前端已做前置拦截，这里兜住旧版本客户端（0.1.3 及更早）。
+  if (typeof city !== 'string' || !city.trim()) {
+    return bad('need_city');
+  }
+
   // 只允许报今天及以前（未来日期没有意义，也防刷）
   const today = new Date();
   today.setHours(0, 0, 0, 0);

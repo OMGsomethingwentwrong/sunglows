@@ -93,6 +93,8 @@ tools/
 vendor/
 # 本地参数配置（可能含本机路径），只提交 config.example.json
 config/config.json
+# 邮件配置含 SMTP 授权码
+config/mail.json
 # 开源前生成的审查记录
 /open_source_check.md
 

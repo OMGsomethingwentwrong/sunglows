@@ -743,6 +743,23 @@ Page({
         wx.showToast({ title: gate.hint || '现在不是霞光时段', icon: 'none' });
         return;
       }
+
+      // ★ 没有城市不允许提交（2026-12-06 收紧）。
+      // 理由：2026-12-05 一位新用户拒绝了定位授权，打卡记录 city 与 lng 全空，
+      // 这条数据无法归属到任何地点，对校准参考图零价值——它只能证明"有人点了按钮"。
+      // 手动选城市不需要任何授权，门槛很低，所以拦下来不会真正挡住人。
+      if (!city) {
+        wx.showModal({
+          title: '还差一个地点',
+          content:
+            '反馈要标明是哪个城市的实况才有参考价值。\n\n点标题旁的 ◎ 可自动定位，' +
+            '或在上方搜索框输入城市名——搜索不需要任何授权。',
+          confirmText: '知道了',
+          showCancel: false,
+        });
+        return;
+      }
+
       const m = this.data.manifest || {};
       const res = await submitReport({
         frameKey: this.data.cur.key,

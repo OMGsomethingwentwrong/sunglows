@@ -13,7 +13,7 @@ Page({
     nickName: '',
     reportCount: 0,
     unread: 0,
-    version: '0.1.3',
+    version: '0.1.4',
   },
 
   onShow() {
